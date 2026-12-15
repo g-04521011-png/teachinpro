@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEACH-IN PRO · Pasang Aplikasi</title>
+<meta name="description" content="Pasang aplikasi TEACH-IN PRO, Smart Relief Management System SK Encik Buyong.">
+<meta name="theme-color" content="#FF1493">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEACH-IN PRO">
+<script src="config.js"></script>
+<style>
+  :root{--ungu:#5B1A8C;--ungu-gelap:#3F1163;--pink:#FF1493;--pink-lembut:#F9D3E4;--lilac:#A97FCF;--latar:#FFF6FA;--hitam:#0B0B0B}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:
+    radial-gradient(120% 70% at 50% 0%,#FFE3F0 0%,var(--latar) 60%);color:var(--ungu);
+    display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+  .kad{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:30px 26px 26px;text-align:center;
+    box-shadow:0 30px 60px -28px rgba(91,26,140,.55),0 0 0 1.5px rgba(169,127,207,.25)}
+  .logo{width:112px;height:112px;border-radius:26px;background:var(--latar);padding:8px;
+    box-shadow:0 16px 30px -14px rgba(91,26,140,.6),inset 0 -4px 0 rgba(91,26,140,.08)}
+  h1{margin:18px 0 2px;font-size:26px;letter-spacing:.03em;font-weight:900}
+  h1 span{color:var(--pink)}
+  .sub{margin:0;font-size:13.5px;color:#6B4C80}
+  .sek{margin:4px 0 0;font-size:12.5px;font-weight:700;color:var(--pink)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;
+    font:inherit;font-size:16px;font-weight:800;text-decoration:none;padding:15px 18px;border-radius:16px;margin-top:12px;
+    transition:transform .15s,filter .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .utama{background:linear-gradient(180deg,#FF5CAD,var(--pink) 55%,#D10F78);color:var(--hitam);
+    box-shadow:0 14px 26px -12px rgba(255,20,147,.75),inset 0 -3px 0 rgba(0,0,0,.15)}
+  .utama[disabled]{filter:grayscale(.6) opacity(.55);cursor:default}
+  .kedua{background:var(--pink-lembut);color:var(--ungu)}
+  .langkah{text-align:left;margin:18px 0 4px;padding:14px 16px 14px 34px;background:var(--latar);border-radius:16px;
+    font-size:14px;line-height:1.55;color:#3a2350}
+  .langkah li+li{margin-top:6px}
+  .langkah li::marker{color:var(--pink);font-weight:800}
+  .nota{margin:14px 0 0;font-size:12.5px;color:#6B4C80;line-height:1.5}
+  .amaran{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:#fde4e1;color:#8c1d16;font-size:13.5px;text-align:left}
+  .ok{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:#e3f6ea;color:#1f7a4d;font-size:14px;font-weight:700}
+  .spin{width:38px;height:38px;margin:22px auto 6px;border-radius:50%;border:4px solid var(--pink-lembut);border-top-color:var(--pink);animation:p .8s linear infinite}
+  @keyframes p{to{transform:rotate(360deg)}}
+  [hidden]{display:none!important}
+  @media (prefers-color-scheme:dark){
+    body{background:radial-gradient(120% 70% at 50% 0%,#2A1433 0%,#160B1C 60%);color:#F9D3E4}
+    .kad{background:#2A1433;box-shadow:0 30px 60px -28px #000,0 0 0 1.5px rgba(169,127,207,.25)}
+    .sub,.nota{color:#CDB3DC} .langkah{background:#160B1C;color:#F3ECF2} .kedua{background:rgba(249,211,228,.12);color:#F9D3E4}
+  }
+</style>
+</head>
+<body>
+<main class="kad">
+  <img class="logo" src="ikon/ikon-192.png" alt="Logo SK Encik Buyong">
+  <h1>TEACH-IN <span>PRO</span></h1>
+  <p class="sub">Smart Relief Management System</p>
+  <p class="sek">Sekolah Kebangsaan Encik Buyong</p>
+
+  <!-- Dibuka dari ikon aplikasi: terus ke sistem -->
+  <section id="bukaApp" hidden>
+    <div class="spin" aria-hidden="true"></div>
+    <p class="nota">Membuka TEACH-IN PRO…</p>
+    <a class="btn kedua" id="bukaManual" href="#">Tekan di sini jika tidak terbuka</a>
+  </section>
+
+  <!-- Dibuka dalam pelayar: pasang -->
+  <section id="pasang" hidden>
+    <button class="btn utama" id="btnPasang" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+      <span id="btnPasangTeks">Menyediakan pemasangan…</span>
+    </button>
+    <div class="ok" id="sudahPasang" hidden>Aplikasi berjaya dipasang. Buka TEACH-IN PRO dari ikon di skrin utama.</div>
+
+    <ol class="langkah" id="langkahAndroid" hidden>
+      <li>Tekan <b>⋮</b> di kanan atas Chrome.</li>
+      <li>Pilih <b>Install and create shortcut</b> atau <b>Pasang aplikasi</b>.</li>
+      <li>Tekan <b>Install</b> (Pasang).</li>
+    </ol>
+    <ol class="langkah" id="langkahIos" hidden>
+      <li>Buka halaman ini dalam <b>Safari</b>.</li>
+      <li>Tekan butang <b>Kongsi</b> (kotak dengan anak panah ke atas).</li>
+      <li>Pilih <b>Add to Home Screen</b>, kemudian <b>Add</b>.</li>
+    </ol>
+    <ol class="langkah" id="langkahPc" hidden>
+      <li>Klik ikon <b>Pasang</b> (skrin dengan anak panah) di hujung kanan bar alamat Chrome atau Edge.</li>
+      <li>Atau klik <b>⋮ → Cast, save and share → Install page as app</b>.</li>
+      <li>Klik <b>Install</b>.</li>
+    </ol>
+
+    <a class="btn kedua" id="bukaWeb" href="#">Buka sistem tanpa memasang</a>
+    <p class="nota">Log masuk dengan akaun <b>DELIMa</b> (@moe-dl.edu.my). Data yang sama seperti sistem web.</p>
+  </section>
+
+  <div class="amaran" id="belumSedia" hidden>
+    <b>Pemasang belum disediakan.</b> Super Admin perlu menampal pautan Web App (berakhir dengan <code>/exec</code>) dalam fail <code>config.js</code>.
+  </div>
+</main>
+
+<script>
+(function () {
+  var URL_SISTEM = (window.TIP_URL || '').trim();
+  var sedia = /^https:\/\/script\.google\.com\/.+\/exec\/?$/.test(URL_SISTEM);
+  var $ = function (id) { return document.getElementById(id); };
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
+  if (!sedia) { $('belumSedia').hidden = false; return; }
+  $('bukaManual').href = URL_SISTEM;
+  $('bukaWeb').href = URL_SISTEM;
+
+  var standalone = window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: minimal-ui)').matches || window.navigator.standalone === true;
+  var dariIkon = /[?&]sumber=aplikasi/.test(location.search);
+
+  if (standalone || dariIkon) {
+    $('bukaApp').hidden = false;
+    setTimeout(function () { location.replace(URL_SISTEM); }, 350);
+    return;
+  }
+
+  $('pasang').hidden = false;
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var tunjukLangkah = function () {
+    $(ios ? 'langkahIos' : android ? 'langkahAndroid' : 'langkahPc').hidden = false;
+  };
+
+  var tangguh = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); tangguh = e;
+    $('btnPasang').disabled = false;
+    $('btnPasangTeks').textContent = 'Pasang Aplikasi';
+  });
+  $('btnPasang').addEventListener('click', function () {
+    if (!tangguh) return;
+    tangguh.prompt();
+    tangguh.userChoice.then(function () { tangguh = null; });
+  });
+  window.addEventListener('appinstalled', function () {
+    $('btnPasang').hidden = true; $('sudahPasang').hidden = false;
+    ['langkahAndroid', 'langkahIos', 'langkahPc'].forEach(function (id) { $(id).hidden = true; });
+  });
+
+  /* Jika pelayar tidak menawarkan butang pasang (iPhone, Firefox, atau sudah dipasang), tunjuk langkah manual. */
+  if (ios) { $('btnPasang').hidden = true; tunjukLangkah(); }
+  else setTimeout(function () {
+    if (!tangguh) { $('btnPasang').hidden = true; tunjukLangkah(); }
+  }, 2500);
+})();
+</script>
+</body>
+</html>

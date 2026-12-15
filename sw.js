@@ -1,9 +1,9 @@
 /* TEACH-IN PRO · service worker pemasang
    Menyimpan halaman pemasang supaya ikon aplikasi boleh dibuka walaupun
    talian perlahan. Data sistem sebenar tetap datang dari Google Apps Script. */
-const CACHE = 'tip-pemasang-v1';
+const CACHE = 'tip-pemasang-v2';
 const FAIL = ['./', './index.html', './config.js', './manifest.webmanifest',
-  './ikon/ikon-192.png', './ikon/ikon-512.png', './ikon/favicon.png'];
+  './ikon-192.png', './ikon-512.png', './favicon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FAIL)).then(() => self.skipWaiting()));
